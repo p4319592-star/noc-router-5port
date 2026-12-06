@@ -11,7 +11,7 @@ export VERILOG_FILES = \
     $(DESIGN_HOME)/src/noc_router/noc_arbiter.v \
     $(DESIGN_HOME)/src/noc_router/noc_router.v
 
-export SDC_FILE = $(dir $(abspath $(lastword $(MAKEFILE_LIST))))constraint.sdc
+export SDC_FILE = $(DESIGN_HOME)/sky130hd/noc_router/constraint.sdc
 
 # Floorplan & density settings for clean placement and routing
 export CORE_UTILIZATION = 45
