@@ -1,0 +1,27 @@
+# Yosys Synthesis & SkyWater 130nm (sky130_fd_sc_hd) Area Comparison Script
+# Compares Basic Round-Robin (ARB_MODE=0) vs Adaptive Congestion-Aware (ARB_MODE=1)
+
+# --- 1. Basic Round-Robin Router (sky130_fd_sc_hd) ---
+read_verilog rtl/vc_fifo.v rtl/xy_route.v rtl/noc_arbiter.v rtl/noc_router.v
+chparam -set ARB_MODE 0 noc_router
+hierarchy -check -top noc_router
+proc; opt; fsm; opt; memory; opt
+techmap; opt
+dfflibmap -liberty synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+clean
+tee -o synth/report_basic_sky130.txt stat -liberty synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr synth/noc_router_basic_sky130.v
+
+# --- 2. Adaptive Congestion-Aware Router (sky130_fd_sc_hd) ---
+design -reset
+read_verilog rtl/vc_fifo.v rtl/xy_route.v rtl/noc_arbiter.v rtl/noc_router.v
+chparam -set ARB_MODE 1 noc_router
+hierarchy -check -top noc_router
+proc; opt; fsm; opt; memory; opt
+techmap; opt
+dfflibmap -liberty synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+clean
+tee -o synth/report_adaptive_sky130.txt stat -liberty synth/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr synth/noc_router_adaptive_sky130.v

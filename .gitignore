@@ -1,0 +1,4 @@
+synth/*.lib
+sim/*.vcd
+sim/*.vvp
+*.log

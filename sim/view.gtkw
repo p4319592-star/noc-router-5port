@@ -1,0 +1,33 @@
+[*]
+[*] GTKWave Analyzer save file for 5-port NoC Router
+[*]
+[timestart] 0
+[size] 1400 800
+[pos] -1 -1
+*-15.000000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 240
+[signals_width] 220
+[sst_expanded] 1
+@28
+tb_noc_router.u_router_adapt.clk
+tb_noc_router.u_router_adapt.rst_n
+@200
+-Input Ports (Adaptive Router)
+@28
+tb_noc_router.u_router_adapt.in_valid[4:0]
+tb_noc_router.u_router_adapt.in_vc[4:0]
+@22
+tb_noc_router.u_router_adapt.in_flit[79:0]
+@28
+tb_noc_router.u_router_adapt.in_ready[9:0]
+@200
+-Output Ports (Adaptive Router)
+@28
+tb_noc_router.u_router_adapt.out_valid[4:0]
+tb_noc_router.u_router_adapt.out_vc[4:0]
+@22
+tb_noc_router.u_router_adapt.out_flit[79:0]
+@28
+tb_noc_router.u_router_adapt.out_ready[9:0]
+[pattern_trace] 1
+[pattern_trace] 0

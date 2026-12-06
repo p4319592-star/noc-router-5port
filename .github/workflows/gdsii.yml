@@ -1,0 +1,39 @@
+name: RTL to GDSII (OpenROAD Sky130)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "rtl/**"
+      - "openroad/**"
+      - ".github/workflows/gdsii.yml"
+
+jobs:
+  rtl-to-gdsii:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run OpenROAD RTL-to-GDSII (SkyWater 130nm)
+        run: |
+          mkdir -p gdsii_output/results gdsii_output/reports
+          docker run --rm \
+            -v "${{ github.workspace }}:/work" \
+            openroad/orfs:latest \
+            bash -lc '
+              set -e
+              cd /OpenROAD-flow-scripts/flow
+              mkdir -p designs/src/noc_router designs/sky130hd/noc_router
+              cp /work/rtl/*.v designs/src/noc_router/
+              cp /work/openroad/config.mk /work/openroad/constraint.sdc designs/sky130hd/noc_router/
+              make DESIGN_CONFIG=designs/sky130hd/noc_router/config.mk
+              cp -r results/sky130hd/noc_router/base/* /work/gdsii_output/results/
+              cp -r reports/sky130hd/noc_router/base/* /work/gdsii_output/reports/
+            '
+
+      - name: Upload GDSII & Reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: noc-router-sky130-gdsii
+          path: gdsii_output/
