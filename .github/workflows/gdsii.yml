@@ -3,10 +3,7 @@ name: RTL to GDSII (OpenROAD Sky130)
 on:
   workflow_dispatch:
   push:
-    paths:
-      - "rtl/**"
-      - "openroad/**"
-      - ".github/workflows/gdsii.yml"
+    branches: [ main ]
 
 jobs:
   rtl-to-gdsii:
