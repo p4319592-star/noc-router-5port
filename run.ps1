@@ -19,14 +19,21 @@ verilator_bin.exe --lint-only -Wall rtl\vc_fifo.v rtl\xy_route.v rtl\noc_arbiter
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host "`n[2/4] Functional simulation & benchmark (Icarus Verilog)..." -ForegroundColor Cyan
-iverilog -g2005 -o sim\noc_sim.vvp rtl\vc_fifo.v rtl\xy_route.v rtl\noc_arbiter.v rtl\noc_router.v tb\tb_noc_router.v
+iverilog -g2005 -Wall -o sim\noc_sim.vvp rtl\vc_fifo.v rtl\xy_route.v rtl\noc_arbiter.v rtl\noc_router.v tb\tb_noc_router.v
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 vvp sim\noc_sim.vvp
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host "`n[3/4] Yosys SkyWater 130nm synthesis (Basic vs Adaptive)..." -ForegroundColor Cyan
 yosys -s synth\synth_compare.ys
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 Write-Host "`n[4/4] Generating comparison summary..." -ForegroundColor Cyan
 python scripts\analyze_results.py
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host "`nDone! To view waveforms in GTKWave, run:" -ForegroundColor Green
-Write-Host "  .\open_waveforms.bat"
+Write-Host "`nDone! Interactive viewers:" -ForegroundColor Green
+Write-Host "  Waveforms (GTKWave) : .\open_waveforms.bat"
+if ((Test-Path "$Root\openroad\6_final.gds") -or (Test-Path "$Root\openroad\orfs_out\results\6_final.gds")) {
+    Write-Host "  Layout (KLayout)    : .\open_klayout.bat"
+}

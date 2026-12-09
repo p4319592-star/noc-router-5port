@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+  <background-color>#000000</background-color>
+  <full-hierarchy-new-cell>true</full-hierarchy-new-cell>
+  <grid-visible>true</grid-visible>
+</config>

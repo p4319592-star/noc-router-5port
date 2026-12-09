@@ -1,4 +1,6 @@
 synth/*.lib
 sim/*.vcd
 sim/*.vvp
+openroad/orfs_out/results/
+gdsii_output/
 *.log

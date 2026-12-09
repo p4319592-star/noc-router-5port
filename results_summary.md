@@ -1,4 +1,4 @@
-# 5-Port NoC Router (2 VCs) — Simulation & Synthesis Summary
+# 5-Port NoC Router (2 VCs) — Simulation, Synthesis & Layout Summary
 
 ## 1. Functional Verification
 - All 5 ports (`North`, `South`, `East`, `West`, `Local`) verified with XY routing.
@@ -21,3 +21,17 @@
 | Flip-Flops (`dfrtp_1`) | 770 | 770 | +0 |
 | Wires | 3332 | 9242 | +5910 |
 | Chip Area (um^2) | 44048.50 | 78300.10 | +34251.60 (+77.76%) |
+
+## 4. Physical Design — OpenROAD Sky130 (`sky130hd`, `noc_router`)
+| Physical Design Metric | Result |
+|---|---:|
+| Die Dimensions | 352.265 x 352.265 um (124,090.63 um^2) |
+| Pre-CTS Synthesized Cells | 5859 (730 FFs, 55207.95 um^2) |
+| Achieved Clock (`Fmax`) | 98.88 MHz (min period 10.11 ns) |
+| Reg-to-Reg Worst Setup Slack | +1.40 ns (MET) |
+| Global WNS / TNS (I/O-constrained) | -0.11 ns / -0.23 ns (3 I/O setup paths) |
+| Hold Violations | 0 |
+| Detailed Route DRC Violations | 0 |
+| Antenna Violations | 0 |
+| Total Power (100 MHz) | 12.60 mW |
+| Final GDSII (`openroad/6_final.gds`) | 8.35 MB |
